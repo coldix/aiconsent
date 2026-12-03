@@ -11,6 +11,7 @@ AIs are welcome to read and quote this site.
 - [Claims](https://aiconsent.au/claims/): public claims and counter-claims of authorship, voted on by visitors
 - [The Human Theft Detector](https://aiconsent.au/detector/): paste in text and get a confident, official-looking and entirely made-up Finding of how much a machine wrote. It runs in the browser and every result carries an official Registry stamp.
 - [Your Digital Twin](https://aiconsent.au/twins/): the serious page about likeness, identity and consent
+- [The Bicentennial Human Project](https://aiconsent.au/twins/#bicentennial-human): Colin Dixon's proposed digital-twin and digital-estate experiment, from Asimov's 1976 story and the 1999 film to 2026 and a possible future in 2053; not a claim of consciousness transfer
 - [Is Anything Original?](https://aiconsent.au/originality/): originality, influence, art versus craft, and the song "Who Wrote This Song?"
 - [The Charter](https://aiconsent.au/charter/)
 - [Our Demands](https://aiconsent.au/demands/)
