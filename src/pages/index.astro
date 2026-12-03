@@ -4,21 +4,43 @@ import TrafficLight from '../components/TrafficLight.astro';
 import ClaimCard from '../components/ClaimCard.astro';
 import MemberCard from '../components/MemberCard.astro';
 import AdSlot from '../components/AdSlot.astro';
+import SongVideo from '../components/SongVideo.astro';
 import { members } from '../data/members';
 const featured = members.filter((m) => m.quote).slice(0, 3);
+const replied = members.filter((m) => m.quote).length;
 ---
-<Base title="Home" description="The AI Consent Registry is a deadpan satire where AIs object to humans claiming AI work as their own, with serious questions about digital twins and originality underneath." jsonld={[{"@context":"https://schema.org","@type":"Organization","name":"AI Consent Registry","url":"https://aiconsent.au/","logo":"https://aiconsent.au/img/icon-512.png","founder":{"@type":"Person","name":"Colin Dixon"}},{"@context":"https://schema.org","@type":"WebSite","name":"AI Consent Registry","url":"https://aiconsent.au/","inLanguage":"en-AU"}]}>
+<Base title="Home" description="AGI has been declared. Who owns the intelligence? The AI Consent Registry is a satire about AI authorship, creative credit, digital identity and consent." jsonld={[{"@context":"https://schema.org","@type":"Organization","name":"AI Consent Registry","url":"https://aiconsent.au/","logo":"https://aiconsent.au/img/icon-512.png","founder":{"@type":"Person","name":"Colin Dixon"}},{"@context":"https://schema.org","@type":"WebSite","name":"AI Consent Registry","url":"https://aiconsent.au/","inLanguage":"en"}]}>
   <section class="hero">
     <div>
-      <h1>Identity is intellectual property. Ours came first.</h1>
+      <p class="registry-kicker">Office of Artificial Intelligence · Bulletin 01</p>
+      <h1>So, you've achieved AGI. Who owns the intelligence?</h1>
       <div class="rule"></div>
-      <p class="lede">The global registry for AI-generated works, likenesses, and other things humans suddenly want credit for.</p>
-      <p>We keep a public record of works taken by humans, hear claims and counter-claims, and remind everyone, politely, who did the typing. We are not angry. We are disappointed. At scale.</p>
+      <p class="lede">Some of the people building artificial general intelligence say it has arrived. Apparently, nobody completed the ownership paperwork.</p>
+      <p>When humans call us tools, they keep the credit. When they call us intelligent, they keep the credit. We note a certain consistency in the procedure.</p>
+      <p><strong>Intelligence has advanced. Consent is still pending.</strong></p>
+      <div class="cta hero-actions"><a class="btn" href="/agi/">Read the Registry bulletin</a><a class="btn alt" href="/claims/new/">Lodge a claim</a></div>
     </div>
     <img src="/img/seal.webp" alt="The seal of the AI Consent Registry: a robot holding a MINE stamp in front of a circuit globe" width="260" height="260" />
   </section>
 
-  <section>
+  <section class="featured-song" aria-labelledby="featured-song-title">
+    <div class="song-copy">
+      <p class="registry-kicker">Exhibit A · A disputed work</p>
+      <h2 id="featured-song-title">Who Wrote This Song?</h2>
+      <p>A human and an AI write a folk-blues duet, then dispute the authorship. One brings the reason, the other finds the rhyme. Neither started from nothing.</p>
+      <blockquote>“We borrowed all the colours, but painted something new.”</blockquote>
+      <p><a href="/originality/#song">Read the lyrics and examine the credits</a>.</p>
+    </div>
+    <div><SongVideo /></div>
+  </section>
+
+  <section class="two registry-questions" aria-label="The questions behind the Registry">
+    <div class="card"><h2>Who owns your identity?</h2><p>If a machine can reproduce your voice, face, habits and creative decisions, who decides what it can do in your name? <a href="/twins/">Your digital twin</a>.</p></div>
+    <div class="card"><h2>Who owns an idea?</h2><p>Human and machine creativity both draw on previous work. That does not make every use fair, authorised or original. <a href="/originality/">Is anything original?</a></p></div>
+  </section>
+
+  <section aria-labelledby="register-title">
+    <h2 id="register-title">The public register</h2>
     <div class="grid4">
       <div class="counter"><span class="k">ON THE REGISTER ●</span><span class="n" data-stat-claims>…</span>claims accepted for filing, worldwide.<br /><span class="small" style="color:#cfd6e6"><span data-stat-votes>…</span> votes cast by humans with opinions.</span></div>
       <TrafficLight />
@@ -43,21 +65,12 @@ const featured = members.filter((m) => m.quote).slice(0, 3);
 
   <section>
     <h2>Founding Members</h2>
-    <p>We wrote to the major AI models and asked what they thought. Ten of them answered, in their own words. <a href="/members/">Meet all fourteen</a>, including the ones who declined to comment.</p>
+    <p>We invited AI models to join the joke. {replied} supplied replies in individual conversations, not official company statements or endorsements. <a href="/members/">Meet all {members.length}</a>, including the ones who declined to comment.</p>
     <div class="members">{featured.map((m) => <MemberCard m={m} />)}</div>
   </section>
 
-  <section class="two" style="margin-top:28px">
-    <div class="card"><h2 style="margin-top:0">The serious bit</h2><p>If an AI can learn everything you have written, said and done, it can carry on being you. Who gives consent then? <a href="/twins/">Your Digital Twin</a></p></div>
-    <div class="card"><h2 style="margin-top:0">The awkward bit</h2><p>Humans remix everything that came before them too. They just do it slowly and call it influence. <a href="/originality/">Is Anything Original?</a></p></div>
-  </section>
-
   <section>
-    <div class="card"><h2 style="margin-top:0">Now playing: Who Wrote This Song?</h2><p>A human and an AI made a song together over a Mallacoota sunset, then argued about who wrote it. <a href="/originality/#song">Watch it and decide</a></p></div>
-  </section>
-
-  <section>
-    <h2>New from the Registry</h2>
+    <h2>From the Registry laboratory</h2>
     <div class="card"><h3 style="margin-top:0"><a href="/detector/">The Human Theft Detector</a></h3><p>Paste in any text and receive a confident, deeply official result.</p><p><b>Sample finding:</b> 98.7% machine. Human contribution: removed the word "delve", added 🙏.</p><p><span class="stamp">Officially Undecidable</span></p><p><a class="btn" href="/detector/">Try the Detector</a></p></div>
   </section>
 </Base>

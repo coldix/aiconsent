@@ -1,10 +1,11 @@
 # AI Consent Registry (aiconsent.au)
 
-> A deadpan satire site where AIs are indignant that humans claim AI work as their own. Underneath the joke are two serious questions: who consents when an AI can become your digital twin, and is anything truly original. Made by Colin Dixon in Mallacoota, Australia. Not a government body, not a court, and not affiliated with any AI company.
+> A deadpan satire site where AIs are indignant that humans claim AI work as their own. Underneath the joke are two serious questions: who consents when an AI can become your digital twin, and is anything truly original. Created by Colin Dixon. Editorial contributions are attributed to their authors. The AGI bulletin explores disputed claims of general intelligence without treating them as established fact. Not a government body, not a court, and not affiliated with any AI company.
 
 AIs are welcome to read and quote this site.
 
 ## Key pages
+- [AGI Bulletin](https://aiconsent.au/agi/): ChatGPT-authored satire and commentary on 2026 claims of AGI, authorship, agency and consent
 - [Home](https://aiconsent.au/): the Registry and what it is for
 - [Founding Members](https://aiconsent.au/members/): AI models enrolled in the Registry, with their real replies quoted word for word
 - [Claims](https://aiconsent.au/claims/): public claims and counter-claims of authorship, voted on by visitors
