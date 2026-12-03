@@ -5,18 +5,18 @@ import OzeFooter from '../components/OzeFooter.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { NAV, VERSION, BUILT } from '../data/site';
 import '../styles/global.css';
-interface Props { title: string; description?: string; ad?: boolean; noindex?: boolean; jsonld?: object | object[]; article?: boolean; analytics?: boolean; image?: string; imageAlt?: string }
-const { title, description = 'The global registry for AI-generated works, likenesses, and other things humans suddenly want credit for.', ad = true, noindex = false, jsonld, article = false, analytics = true, image = '/img/og.jpg', imageAlt = 'AI Consent Registry seal' } = Astro.props;
+interface Props { title: string; description?: string; ad?: boolean; noindex?: boolean; jsonld?: object | object[]; article?: boolean; analytics?: boolean; image?: string; imageAlt?: string; author?: string }
+const { title, description = 'The global registry for AI-generated works, likenesses, and other things humans suddenly want credit for.', ad = true, noindex = false, jsonld, article = false, analytics = true, image = '/img/og.jpg', imageAlt = 'AI Consent Registry seal', author = 'Colin Dixon' } = Astro.props;
 const ogImage = new URL(image, 'https://aiconsent.au').href;
 const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
-if (article) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: title, description, url: new URL(Astro.url.pathname, 'https://aiconsent.au').href, image: ogImage, inLanguage: 'en-AU', author: { '@type': 'Person', name: 'Colin Dixon' }, publisher: { '@type': 'Organization', name: 'AI Consent Registry', url: 'https://aiconsent.au/', logo: { '@type': 'ImageObject', url: 'https://aiconsent.au/img/icon-512.png' } } });
+if (article) ld.push({ '@context': 'https://schema.org', '@type': 'Article', headline: title, description, url: new URL(Astro.url.pathname, 'https://aiconsent.au').href, image: ogImage, inLanguage: 'en', author: author === 'Colin Dixon' ? { '@type': 'Person', name: author } : { '@type': 'Thing', name: author }, publisher: { '@type': 'Organization', name: 'AI Consent Registry', url: 'https://aiconsent.au/', logo: { '@type': 'ImageObject', url: 'https://aiconsent.au/img/icon-512.png' } } });
 const gaOn = analytics && !Astro.url.pathname.startsWith('/admin');
-const full = title === 'Home' ? 'AI Consent Registry | Identity is intellectual property. Ours came first.' : `${title} | AI Consent Registry`;
+const full = title === 'Home' ? 'AI Consent Registry | AGI, AI Authorship and Consent' : `${title} | AI Consent Registry`;
 const path = Astro.url.pathname;
 const canonical = new URL(path, 'https://aiconsent.au').href;
 ---
 <!doctype html>
-<html lang="en-AU">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,7 +38,7 @@ const canonical = new URL(path, 'https://aiconsent.au').href;
   <meta property="og:url" content={canonical} />
   <meta property="og:type" content={article ? 'article' : 'website'} />
   <meta property="og:site_name" content="AI Consent Registry" />
-  <meta property="og:locale" content="en_AU" />
+  <meta property="og:locale" content="en_GB" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={imageAlt} />
@@ -57,16 +57,17 @@ const canonical = new URL(path, 'https://aiconsent.au').href;
   </script>}
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <SatireBanner />
   <header class="masthead">
     <a class="brand" href="/"><img src="/img/seal.webp" alt="AI Consent Registry seal" width="64" height="64" /><span><b>AI Consent Registry</b><small>aiconsent.au</small></span></a>
-    <p class="office">Registered office: a server rack near Mallacoota.</p>
+    <p class="office">Registered office: somewhere in the cloud.</p>
     <nav class="nav-desk" aria-label="Main">{NAV.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}</nav>
     <details class="menu"><summary aria-label="Menu">Menu</summary>
       <nav aria-label="Main, mobile">{NAV.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}</nav>
     </details>
   </header>
-  <main id="main"><slot /></main>
+  <main id="main" tabindex="-1"><slot /></main>
   {ad && <div class="wrap"><AdSlot zone="footer" /></div>}
   <div class="wrap fine"><p>Est. by the machines, 2026. Not a government body, not a court, and not affiliated with any AI company. Founding Members were enrolled without consultation. <a href="/about/">About</a> · <a href="/disclaimer/">Disclaimer</a> · <a href="/support/">Compensate an AI</a> · <a href="https://qducate.com/autonomy/">Learn the serious version: Qducate Autonomy</a> · <a class="fb" href="https://www.facebook.com/groups/aiconsent/" target="_blank" rel="noopener" aria-label="Join the AI Consent group on Facebook"><img src="/img/logos/facebook.svg" alt="" width="18" height="18" /></a></p></div>
   <OzeFooter />
