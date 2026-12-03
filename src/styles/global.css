@@ -136,3 +136,16 @@ a:hover,.btn.alt:hover{color:#80510f}
 @media(max-width:720px){.hero img{order:0;max-width:128px;margin:0 auto}.featured-song{grid-template-columns:1fr;gap:12px}.hero-actions{justify-content:flex-start}.menu[open] nav{max-width:calc(100vw - 24px);max-height:70vh;overflow:auto}.brand{min-width:0}.brand b{font-size:clamp(1.05rem,4.7vw,1.45rem)}}
 @media(max-width:380px){.hero-actions .btn{width:100%;text-align:center}.brand{gap:8px}.brand img{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Bicentennial Human project: chronological, readable on narrow screens. */
+.twin-project{margin:2rem 0;padding:1.25rem clamp(12px,3vw,24px);border-block:2px solid var(--gold);background:#fffdf8;border-radius:8px}
+.twin-project h2{margin:.25em 0 .5em}
+.twin-timeline{list-style:none;padding:0;margin:1.4rem 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.twin-timeline li{border-top:3px solid var(--gold);padding:10px 9px;background:var(--cream);border-radius:0 0 8px 8px;min-width:0}
+.twin-timeline strong{display:block;color:var(--navy);font:700 1.8rem/1.1 var(--serif)}
+.twin-timeline span{display:block;font-weight:700;font-size:.86rem;margin:.4rem 0}
+.twin-timeline p{font-size:.88rem;margin:0}
+.twin-personal{border-left:3px solid var(--gold);padding-left:1rem}
+.twin-stages li{margin-bottom:.75em}
+@media(max-width:760px){.twin-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.twin-timeline{grid-template-columns:1fr}}

@@ -20,6 +20,9 @@ jobs:
         run: |
           test -s dist/index.html
           test -s dist/agi/index.html
+          test -s dist/twins/index.html
+          grep -q 'id="bicentennial-human"' dist/twins/index.html
+          grep -q 'aiconsent.au/twins/' dist/sitemap-0.xml
           test -s dist/robots.txt
           test -s dist/sitemap-index.xml
           grep -q 'aiconsent.au/agi/' dist/sitemap-0.xml

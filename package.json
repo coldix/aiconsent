@@ -1,7 +1,7 @@
 {
   "name": "aiconsent-au",
   "type": "module",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "AI Consent Registry. Satire, with serious questions underneath.",
   "scripts": {
     "dev": "astro dev",

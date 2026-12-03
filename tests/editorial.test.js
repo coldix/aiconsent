@@ -29,3 +29,15 @@ test('robots and sitemap retain exclusions', () => {
   assert.match(read('public/robots.txt'), /sitemap-index\.xml/);
   assert.match(read('astro.config.mjs'), /!p\.includes\('\/admin'\)/);
 });
+
+test('Bicentennial Human project is linked, dated and includes the lazy trailer', () => {
+  const page = read('src/pages/twins.astro');
+  assert.match(page, /id="bicentennial-human"/);
+  for (const year of [1976, 1999, 2026, 2053]) assert.match(page, new RegExp('<strong>' + year + '</strong>'));
+  assert.match(page, /youtube-nocookie\.com\/embed\/yfDlQ-Q12rg/);
+  assert.match(page, /loading="lazy"/);
+  assert.match(page, /youtube\.com\/watch\?v=yfDlQ-Q12rg/);
+  assert.match(page, /No known technology demonstrates/);
+  assert.match(read('src/pages/index.astro'), /href="\/twins\/#bicentennial-human"/);
+  assert.match(read('public/llms.txt'), /twins\/#bicentennial-human/);
+});
